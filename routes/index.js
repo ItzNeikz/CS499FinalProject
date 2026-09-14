@@ -1,9 +1,7 @@
 var express = require('express');
-var path = require('path');
 var router = express.Router();
+const ctrlMain = require('../app_server/controllers/main');
 
-router.get('/', function(req, res) {
-  res.sendFile(path.join(__dirname, '../public/index.html'));
-});
+router.get('/', ctrlMain.index);
 
 module.exports = router;
