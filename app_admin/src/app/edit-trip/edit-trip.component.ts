@@ -89,5 +89,9 @@ export class EditTripComponent implements OnInit {
     }
   }
 
+  public cancel(): void {
+    this.router.navigate(['']);
+  }
+
   get f() { return this.editForm.controls; }
 }

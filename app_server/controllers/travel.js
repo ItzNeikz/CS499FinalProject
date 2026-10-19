@@ -14,7 +14,7 @@ const travel = async function (req, res, next) {
     await fetch(tripsEndpoint, options)
         .then((res) => res.json())
         .then((json) => {
-            res.render("travel", {title: 'Travlr Getaways", trips: json, message});'})
+            res.render("travel", { title: 'Travlr Getaways', trips: json });
         })
         .catch((err) => res.status(500).send(err.message));
 };

@@ -66,6 +66,7 @@
       </div>
     </div>
     <div *ngIf="error" class="text-danger mt-2">{{ error }}</div>
-    <button type="submit" class="btn btn-info mt-3">Update</button>
+    <button type="submit" class="btn btn-info mt-3 me-2">Update</button>
+    <button type="button" class="btn btn-secondary mt-3" (click)="cancel()">Cancel</button>
   </form>
 </div>
