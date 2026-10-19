@@ -1,10 +1,10 @@
-<div class="bar">
+<div class="d-flex justify-content-between align-items-center mb-3">
   <h2>Trips</h2>
-  <a routerLink="/add-trip" class="add">Add Trip</a>
+  <a routerLink="/add-trip" class="btn btn-success">Add Trip</a>
 </div>
-@if (error()) { <p class="error">{{ error() }}</p> }
-<div class="grid">
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+<div class="row">
   @for (trip of trips(); track trip._id) {
-    <app-trip-card [trip]="trip" (edit)="edit($event)" (remove)="remove($event)" />
+    <app-trip-card [trip]="trip" (edit)="edit($event)" (remove)="remove($event)" class="card-deck mt-2 col-auto" />
   }
 </div>
