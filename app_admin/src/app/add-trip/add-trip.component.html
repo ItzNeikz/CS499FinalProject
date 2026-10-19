@@ -1,0 +1,21 @@
+<h2>Add Trip</h2>
+<form class="mb-4" [formGroup]="addForm" (ngSubmit)="onSubmit()">
+  @for (field of fields; track field.key) {
+    <div class="mb-2">
+      <label class="form-label fw-bold">{{ field.label }}</label>
+      @if (field.key === 'description') {
+        <textarea class="form-control" [formControlName]="field.key" rows="4"
+          [class.is-invalid]="submitted && f[field.key].errors"></textarea>
+      } @else {
+        <input class="form-control" [type]="field.type" [formControlName]="field.key"
+          [class.is-invalid]="submitted && f[field.key].errors" />
+      }
+      @if (submitted && f[field.key].errors) {
+        <div class="invalid-feedback">{{ field.label }} is required</div>
+      }
+    </div>
+  }
+  @if (error) { <p class="text-danger">{{ error }}</p> }
+  <button type="submit" class="btn btn-primary me-2">Save</button>
+  <a routerLink="/" class="btn btn-secondary">Cancel</a>
+</form>

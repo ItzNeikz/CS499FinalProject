@@ -1,0 +1,10 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Trips</h2>
+  <button type="button" class="btn btn-success" (click)="addTrip()">Add Trip</button>
+</div>
+@if (error) { <div class="alert alert-danger">{{ error }}</div> }
+<div class="row">
+  @for (trip of trips; track trip._id) {
+    <app-trip-card [trip]="trip" (edit)="edit($event)" (remove)="remove($event)" class="card-deck mt-2 col-md-4" />
+  }
+</div>

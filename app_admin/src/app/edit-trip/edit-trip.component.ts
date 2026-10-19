@@ -1,16 +1,17 @@
 import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { TripDataService } from '../services/trip-data';
+import { TripDataService } from '../services/trip-data.service';
 import { tripFields } from '../models/trip-fields';
 
 @Component({
   selector: 'app-edit-trip',
+  standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
-  templateUrl: './edit-trip.html',
-  styleUrl: './edit-trip.css',
+  templateUrl: './edit-trip.component.html',
+  styleUrl: './edit-trip.component.css',
 })
-export class EditTrip implements OnInit {
+export class EditTripComponent implements OnInit {
   private fb = inject(FormBuilder);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
@@ -37,7 +38,7 @@ export class EditTrip implements OnInit {
         });
         this.cdr.markForCheck();
       },
-      error: () => (this.error = 'Unable to load trip.'),
+      error: () => { this.error = 'Unable to load trip.'; this.cdr.markForCheck(); },
     });
   }
 
@@ -45,7 +46,7 @@ export class EditTrip implements OnInit {
     if (this.form.invalid) return;
     this.service.updateTrip(this.id, this.form.getRawValue()).subscribe({
       next: () => this.router.navigate(['']),
-      error: () => (this.error = 'Unable to update trip.'),
+      error: () => { this.error = 'Unable to update trip.'; this.cdr.markForCheck(); },
     });
   }
 }
