@@ -1,0 +1,10 @@
+.card { border: 1px solid #ccc; border-radius: 6px; overflow: hidden; background: #fff; height: 100%; display: flex; flex-direction: column; }
+img { width: 100%; height: 160px; object-fit: cover; }
+.body { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+h3 { margin: 0 0 6px; }
+.meta { margin: 2px 0; color: #555; font-size: 0.9em; }
+.price { font-weight: bold; }
+.actions { margin-top: auto; display: flex; gap: 8px; }
+button { padding: 6px 14px; border: 0; border-radius: 4px; color: #fff; cursor: pointer; }
+.edit { background: #1976d2; }
+.delete { background: #c62828; }

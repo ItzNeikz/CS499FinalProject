@@ -1,0 +1,17 @@
+<h2>Edit Trip</h2>
+@if (form) {
+<form [formGroup]="form" (ngSubmit)="submit()">
+  @for (f of fields; track f.key) {
+    <label>{{ f.label }}
+      @if (f.key === 'description') {
+        <textarea [formControlName]="f.key" rows="4"></textarea>
+      } @else {
+        <input [type]="f.type" [formControlName]="f.key" />
+      }
+    </label>
+  }
+  @if (error) { <p class="error">{{ error }}</p> }
+  <button type="submit" [disabled]="form.invalid">Update</button>
+  <a routerLink="/">Cancel</a>
+</form>
+}

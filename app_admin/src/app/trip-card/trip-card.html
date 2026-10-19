@@ -1,0 +1,14 @@
+<div class="card">
+  <img [src]="imageUrl(trip().image)" [alt]="trip().name" />
+  <div class="body">
+    <h3>{{ trip().name }}</h3>
+    <p class="meta">{{ trip().code }} · {{ trip().length }}</p>
+    <p class="meta">Starts {{ trip().start | date: 'longDate' }} · {{ trip().resort }}</p>
+    <p class="price">${{ trip().perPerson }} per person</p>
+    <div class="desc" [innerHTML]="trip().description"></div>
+    <div class="actions">
+      <button class="edit" (click)="edit.emit(trip())">Edit</button>
+      <button class="delete" (click)="remove.emit(trip())">Delete</button>
+    </div>
+  </div>
+</div>
