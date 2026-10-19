@@ -15,14 +15,14 @@ export class TripDataService {
   getTrips(): Observable<Trip[]> {
     return this.http.get<Trip[]>(this.tripUrl);
   }
-  getTrip(id: string): Observable<Trip> {
-    return this.http.get<Trip>(`${this.tripUrl}/${id}`);
+  getTrip(tripCode: string): Observable<Trip> {
+    return this.http.get<Trip>(`${this.tripUrl}/${tripCode}`);
   }
   addTrip(trip: Trip): Observable<Trip> {
     return this.http.post<Trip>(this.tripUrl, trip);
   }
-  updateTrip(id: string, trip: Trip): Observable<Trip> {
-    return this.http.put<Trip>(`${this.tripUrl}/${id}`, trip);
+  updateTrip(trip: Trip): Observable<Trip> {
+    return this.http.put<Trip>(`${this.tripUrl}/${trip.code}`, trip);
   }
   deleteTrip(id: string): Observable<void> {
     return this.http.delete<void>(`${this.tripUrl}/${id}`);

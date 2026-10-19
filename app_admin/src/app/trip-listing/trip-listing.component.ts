@@ -47,10 +47,6 @@ export class TripListingComponent implements OnInit {
     this.router.navigate(['add-trip']);
   }
 
-  edit(trip: Trip): void {
-    this.router.navigate(['edit-trip', trip._id]);
-  }
-
   remove(trip: Trip): void {
     if (!confirm(`Delete ${trip.name}?`)) return;
     this.tripDataService.deleteTrip(trip._id!).subscribe({

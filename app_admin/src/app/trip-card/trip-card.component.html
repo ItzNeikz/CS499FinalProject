@@ -8,7 +8,7 @@
     </p>
     <p class="card-text" [innerHTML]="trip.description"></p>
     <div class="d-flex gap-2">
-      <button class="btn btn-primary btn-sm" (click)="edit.emit(trip)">Edit</button>
+      <button class="btn btn-primary btn-sm" (click)="editTrip(trip)">Edit Trip</button>
       <button class="btn btn-danger btn-sm" (click)="remove.emit(trip)">Delete</button>
     </div>
   </div>

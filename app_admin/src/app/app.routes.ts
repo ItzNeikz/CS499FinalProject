@@ -6,5 +6,5 @@ import { EditTripComponent } from './edit-trip/edit-trip.component';
 export const routes: Routes = [
   { path: '', component: TripListingComponent, pathMatch: 'full' },
   { path: 'add-trip', component: AddTripComponent },
-  { path: 'edit-trip/:id', component: EditTripComponent },
+  { path: 'edit-trip', component: EditTripComponent },
 ];

@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { Trip } from '../models/trip';
 
 @Component({
@@ -11,11 +12,16 @@ import { Trip } from '../models/trip';
 })
 export class TripCardComponent implements OnInit {
   @Input('trip') trip!: Trip;
-  @Output() edit = new EventEmitter<Trip>();
   @Output() remove = new EventEmitter<Trip>();
 
-  constructor() {}
+  constructor(private router: Router) {}
 
   ngOnInit(): void {
+  }
+
+  public editTrip(trip: Trip): void {
+    localStorage.removeItem('tripCode');
+    localStorage.setItem('tripCode', trip.code);
+    this.router.navigate(['edit-trip']);
   }
 }

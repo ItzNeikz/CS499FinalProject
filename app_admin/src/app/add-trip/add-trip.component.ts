@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -19,7 +19,8 @@ export class AddTripComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private router: Router,
-    private tripService: TripDataService
+    private tripService: TripDataService,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit() {
@@ -48,6 +49,7 @@ export class AddTripComponent implements OnInit {
           error: (error: any) => {
             console.log('Error: ' + error);
             this.error = 'Unable to save trip.';
+          this.cdr.markForCheck();
           }
         });
     }
