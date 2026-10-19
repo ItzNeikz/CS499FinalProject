@@ -1,14 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { TripDataService } from '../services/trip-data.service';
-import { tripFields } from '../models/trip-fields';
 
 @Component({
   selector: 'app-add-trip',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './add-trip.component.html',
   styleUrl: './add-trip.component.css'
 })
@@ -16,7 +15,6 @@ export class AddTripComponent implements OnInit {
   addForm!: FormGroup;
   submitted = false;
   error = '';
-  fields = tripFields;
 
   constructor(
     private formBuilder: FormBuilder,
