@@ -7,7 +7,7 @@
       {{ trip.length }} only {{ trip.perPerson | currency:'USD':'symbol' }} per person
     </p>
     <p class="card-text" [innerHTML]="trip.description"></p>
-    <div class="d-flex gap-2">
+    <div class="d-flex gap-2" *ngIf="isLoggedIn()">
       <button class="btn btn-primary btn-sm" (click)="editTrip(trip)">Edit Trip</button>
       <button class="btn btn-danger btn-sm" (click)="remove.emit(trip)">Delete</button>
     </div>

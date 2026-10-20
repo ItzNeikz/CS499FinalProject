@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { TripCardComponent } from '../trip-card/trip-card.component';
 import { Trip } from '../models/trip';
 import { TripDataService } from '../services/trip-data.service';
+import { AuthenticationService } from '../services/authentication.service';
 
 @Component({
   selector: 'app-trip-listing',
@@ -18,7 +19,11 @@ export class TripListingComponent implements OnInit {
   message: string = '';
   error: string = '';
 
-  constructor(private tripDataService: TripDataService, private router: Router, private cdr: ChangeDetectorRef) {
+  constructor(
+    private tripDataService: TripDataService, private router: Router,
+    private cdr: ChangeDetectorRef,
+    private authenticationService: AuthenticationService
+  ) {
     console.log('trip-listing constructor');
   }
 
@@ -41,6 +46,10 @@ export class TripListingComponent implements OnInit {
           this.cdr.markForCheck();
         }
       });
+  }
+
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
   }
 
   public addTrip(): void {
